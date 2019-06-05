@@ -160,3 +160,36 @@ BasicUserPwd | basicAuth认证的密码
 使用也很简单 在类上打一个标签[**HangJobUntilStop(true)**]即可
 
 ![image](https://images4.c-ctrip.com/target/zb0g14000000x0tupC5A1.png)
+
+
+## 20190605追加一个用于JobAgent的记录log到hangfire 后台 Console 中间件
+NUGET 地址：
+https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
+
+也是开源的 开源代码在：https://github.com/yuzd/Hangfire.HttpJob
+
+这个中间件的目的是能让JobAgent 写log到hangfire的Console
+
+如下图：
+![image](https://images4.c-ctrip.com/target/zb0b15000000xfq3uC3BF.png)
+
+
+### 如何在JobAgent记录日志而且Hangfire后台能查到呢？
+
+1. 首先引用上面的MysqlConsole中间件的NUGET包
+
+2. 在application.json里面配置
+![image](https://images4.c-ctrip.com/target/zb0b15000000xfq8oDC87.png)
+
+3. 在startUp.cs文件里面注册
+![image](https://images4.c-ctrip.com/target/zb0r15000000xbrjh878F.png)
+
+4. 在Job类里面使用
+![image](https://images4.c-ctrip.com/target/zb0q15000000xemu1627E.png)
+
+### 注意说明：
+如果你不注册使用MysqlConsole这个中间件的话，
+
+那么默认的：
+jobContext.Console.WriteLine 方法 等于 _logger.LogInformation(message);
+ 

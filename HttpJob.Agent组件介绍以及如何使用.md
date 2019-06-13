@@ -9,6 +9,18 @@
 3. 支持在hangfire后台手动发送该job 执行命令 和 停止命令
 4. 支持 长时间运行
 
+### JobAgent和Hangfire.HttpJob部署说明
+我目前采用的是如下方式
+![image](https://images4.c-ctrip.com/target/zb0v15000000y2e6c2478.png)
+
+Hangfire.HttpJob 单独部署成windows服务或者docker容器 (部署一台)
+
+小项目的话：
+用JobAgent开发的 单独部署成Windows服务或者docker容器
+
+业务线多的话 也可以把JobAgent分开成不同的工程！
+
+
 ### 如何使用
 JobAgent 是作为一个中间件来使用的
 DEMO 可以查看

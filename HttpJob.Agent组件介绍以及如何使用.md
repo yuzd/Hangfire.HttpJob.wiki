@@ -8,6 +8,7 @@
 2. 可以在hangfire的后台进行添加变成一个HttpJob
 3. 支持在hangfire后台手动发送该job 执行命令 和 停止命令
 4. 支持 长时间运行
+5. 可以在Hangfire Dashbord查询job运行状态,比如长时间的运行的job 运行了多长时间等！
 
 ### JobAgent和Hangfire.HttpJob部署说明
 我目前采用的是如下方式

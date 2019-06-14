@@ -46,6 +46,15 @@ https://github.com/yuzd/Hangfire.HttpJob/blob/master/Test/TestHangfireAgent/NLog
 
 ![image](https://images4.c-ctrip.com/target/zb0w14000000x64v2EF74.png)
 
+说明 
+默认是会自动寻找当前Assembly下的Job类。
+如果想要自己注册非当前Assembly下的Job类需要自己注册。参考如下图：
+1. 支持注册一个Type
+2. 支持注册一个Assmbly
+3. AddJobAgent 代表注册单例 AddTransientJobAgent代表注册多例 
+
+![image](https://images4.c-ctrip.com/target/zb0s15000000xz8tf744B.png)
+
 在appsettings.json里面配置JobAgent的启动参数
 
 ![image](https://images4.c-ctrip.com/target/zb0k14000000x4a6iF9D4.png)

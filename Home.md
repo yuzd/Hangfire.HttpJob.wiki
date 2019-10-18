@@ -15,4 +15,4 @@ Welcome to the Hangfire.HttpJob wiki!
 2. 支持定点执行 延迟执行 周期性循环执行，支持秒级别
 3. 配合JobAgent组件可以实现Job管理 监控 日志等
 
-## 如果在mysql和sqlserver中选择的话，建议大家使用sqlserver版本，因为sqlserver是官方的，bug少而且持续更新，mysqlstorage在github已经不维护很久了！！
+## 如果在mysql和sqlserver中选择的话，建议大家使用sqlserver版本，因为sqlserver是官方的，持续更新。mysqlstorage在github已经不维护很久了！！

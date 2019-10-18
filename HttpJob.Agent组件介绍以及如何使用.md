@@ -184,8 +184,12 @@ BasicUserPwd | basicAuth认证的密码
 ![image](https://images4.c-ctrip.com/target/zb0g14000000x0tupC5A1.png)
 
 
-## 20190605追加一个用于JobAgent的记录log到hangfire 后台 Console 中间件
-NUGET 地址：
+## 20190605追加一个用于JobAgent的记录log到hangfire 的 Dashbord Console里面 中间件
+
+支持Sqlserver的NUGET 地址：
+https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MssqlConsole/
+
+支持Mysql的NUGET 地址：
 https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
 
 也是开源的 开源代码在：https://github.com/yuzd/Hangfire.HttpJob

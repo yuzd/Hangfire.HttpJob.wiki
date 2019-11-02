@@ -7,7 +7,7 @@
 1. job的调度和业务完全分离 
 2. 可以在hangfire的后台进行添加变成一个HttpJob
 3. 支持在hangfire后台手动发送该job 执行命令 和 停止命令
-4. 支持 长时间运行(例如消息队列的监听等)
+4. 支持多种类型的job，比如 长时间运行，Hang住的job(例如消息队列的监听等)
 5. 可以在Hangfire Dashbord查询job运行状态,比如长时间的运行的job 运行了多长时间等！
 
 ### JobAgent和Hangfire.HttpJob部署说明
@@ -143,11 +143,18 @@ BasicUserPwd | basicAuth认证的密码
 如下图 手动触发试一试 示：
 ![image](https://images4.c-ctrip.com/target/zb0u1a0000018atyb57A0.png)
 
-3. 如果你想运行时使用不同的参数可以使用
+4. 如果你想运行时使用不同的参数可以使用
 ![image](https://images4.c-ctrip.com/target/zb0e1a0000018dm053173.png)
 
 可以看到AgentJob的控制台看到 调用执行成功 参数也传的没问题
 ![image](https://images4.c-ctrip.com/target/zb0o14000000wyyw723B0.png)
+
+5. 如果你添加了一个周期性job想要临时暂停可以：
+![image](https://images4.c-ctrip.com/target/zb0t1a0000018awz9D9A3.png)
+
+6. JobAgent开发的job支持查询运行状态
+![image](https://images4.c-ctrip.com/target/zb021a0000018hy4j2949.png)
+![image](https://images4.c-ctrip.com/target/zb0n1a00000189xgs86FF.png)
 
 再回到Hangfire的后台看下调用的日志
 

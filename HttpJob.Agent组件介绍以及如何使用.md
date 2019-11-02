@@ -1,3 +1,5 @@
+搭建一个job调度系统和job的业务代码部署分离，job的业务代码开发不需要过多了解hangfire本身，这就是HttpJob.Agent组件的初衷
+
 ### HttpJob.Agent是什么？
 是一个基于netcore web的一个中间件，
 
@@ -5,10 +7,11 @@
 
 帮助创建的HttpJob有以下特色
 1. job的调度和业务完全分离 
-2. 可以在hangfire的后台进行添加变成一个HttpJob
-3. 支持在hangfire后台手动发送该job 执行命令 和 停止命令
+2. 可以在hangfire的后台进行添加变成一个HttpJob(支持一次性job和周期性job)
+3. 支持在hangfire后台手动发送该job 执行命令(动态参数指定) 和 停止命令
 4. 支持多种类型的job，比如 长时间运行，Hang住的job(例如消息队列的监听等)
 5. 可以在Hangfire Dashbord查询job运行状态,比如长时间的运行的job 运行了多长时间等！
+6. JobAgent里面很方便的把日志打到hangfire的dashbord console里面查看(文末有详细介绍)
 
 ### JobAgent和Hangfire.HttpJob部署说明
 我目前采用的是如下方式

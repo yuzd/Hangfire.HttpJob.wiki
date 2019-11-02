@@ -98,14 +98,13 @@ BasicUserPwd | basicAuth认证的密码
 ![image](https://images4.c-ctrip.com/target/zb0714000000xgsem734C.png)
 
 ### 2. 注册到Hangfire里面去
-![image](https://images4.c-ctrip.com/target/zb0814000000x0b48518D.png)
-
+![image](https://images4.c-ctrip.com/target/zb0l1a0000018b0p98EC4.png)
 ```
 # 特别要注意的以下几个参数
 1. Url 要填 Agent的注册地址 “/jobagent”
 2. BasicUserName 和 BasicPassword 要填 Agent的配置的basicAuth
 3. AgentClass 要填你添加的job类的完整名称
-4. DelayFromMinutes这里我们填-1 代表必须手动执行 如果填0代表是立即执行 如果填>1 代表延迟分钟数
+4. DelayFromMinutes这里我们填<=0 代表立即执行 如果填>1 代表延迟分钟数
 
 # 那么对应如下填写：
 
@@ -114,11 +113,12 @@ BasicUserPwd | basicAuth认证的密码
   "Method": "POST",                         //http请求的方法 
   "ContentType": "application/json",        //http参数类型
   "Url": "http://localhost:5002/jobagent",  //Agent的注册地址 
-  "DelayFromMinutes": -1,                   //-1代表必须手动启动
+  "DelayFromMinutes": 1,                   //1代表延迟1分钟
   "Data": "",
   "Timeout": 5000,                          //http调用超时设置
   "BasicUserName": "test",                  //Agent设置的basicAuth
   "BasicPassword": "123456",                //Agent设置的basicAuth
+  "QueueName": "recurring",                 //设置你先要在哪个queue执行
   "EnableRetry": false,
   "SendSucMail": false,
   "SendFaiMail": true,                      //http失败时发邮件通知
@@ -127,25 +127,22 @@ BasicUserPwd | basicAuth认证的密码
 }
 
 ```
+## 添加一个只能我手动触发的job
 
-![image](https://images4.c-ctrip.com/target/zb0t14000000x064843DE.png)
-
-![image](https://images4.c-ctrip.com/target/zb0714000000xgt0l739B.png)
+![image](https://images4.c-ctrip.com/target/zb071a0000018rj5lCC20.png)
 
 添加成功后可以在job列表查到
-1. 由于我刚刚添加设置的是DelayFromMinutes：-1 所以【队列】这里显示【multiple】代表可以多次运行 并且 只能自己点击按钮执行
+1. 由于我刚刚添加设置的是Cron为空 所以显示【DISABLED】代表只能自己点击按钮执行
+![image](https://images4.c-ctrip.com/target/zb091a0000018d94g83E2.png)
 2. 由于我们填了AgentClass 这个属性，所以Hangfire会认为这个是一个AgentJob
- 在[作业]显示的名称里面会有 JobAgent的字样
+ 在[作业]显示的名称里面会有 【JOBAGENT】的字样
+![image](https://images4.c-ctrip.com/target/zb0q1a0000018c53lEEA0.png)
 
-如下图所示：
-![image](https://images4.c-ctrip.com/target/zb0c14000000x2rnmA90D.png)
+如下图 手动触发试一试 示：
+![image](https://images4.c-ctrip.com/target/zb0u1a0000018atyb57A0.png)
 
-3. 手动触发试一试
-![image](https://images4.c-ctrip.com/target/zb0i14000000wyy1gBF32.png)
-
-可以填参数 也可以不填参数
-这里我们测试就随便写
-![image](https://images4.c-ctrip.com/target/zb0414000000wz3ya1704.png)
+3. 也可以填参数 也可以不填参数
+![image](https://images4.c-ctrip.com/target/zb0e1a0000018dm053173.png)
 
 可以看到AgentJob的控制台看到 调用执行成功 参数也传的没问题
 ![image](https://images4.c-ctrip.com/target/zb0o14000000wyyw723B0.png)

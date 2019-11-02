@@ -7,7 +7,7 @@
 1. job的调度和业务完全分离 
 2. 可以在hangfire的后台进行添加变成一个HttpJob
 3. 支持在hangfire后台手动发送该job 执行命令 和 停止命令
-4. 支持 长时间运行
+4. 支持 长时间运行(例如消息队列的监听等)
 5. 可以在Hangfire Dashbord查询job运行状态,比如长时间的运行的job 运行了多长时间等！
 
 ### JobAgent和Hangfire.HttpJob部署说明
@@ -127,7 +127,7 @@ BasicUserPwd | basicAuth认证的密码
 }
 
 ```
-## 添加一个只能我手动触发的job
+### 这里我演示添加一个只能我手动触发的job
 
 ![image](https://images4.c-ctrip.com/target/zb071a0000018rj5lCC20.png)
 
@@ -137,11 +137,13 @@ BasicUserPwd | basicAuth认证的密码
 2. 由于我们填了AgentClass 这个属性，所以Hangfire会认为这个是一个AgentJob
  在[作业]显示的名称里面会有 【JOBAGENT】的字样
 ![image](https://images4.c-ctrip.com/target/zb0q1a0000018c53lEEA0.png)
+3. 如果需要设置Cron但对Cron不熟悉的话可以使用
+![image](https://images4.c-ctrip.com/target/zb021a0000018hxzk4494.png)
 
 如下图 手动触发试一试 示：
 ![image](https://images4.c-ctrip.com/target/zb0u1a0000018atyb57A0.png)
 
-3. 也可以填参数 也可以不填参数
+3. 如果你想运行时使用不同的参数可以使用
 ![image](https://images4.c-ctrip.com/target/zb0e1a0000018dm053173.png)
 
 可以看到AgentJob的控制台看到 调用执行成功 参数也传的没问题

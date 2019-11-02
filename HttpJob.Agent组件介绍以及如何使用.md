@@ -208,7 +208,9 @@ https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
 
 ### 如何在JobAgent记录日志而且Hangfire后台能查到呢？
 
-1. 首先引用上面的MysqlConsole中间件的NUGET包
+1. 首先引用中间件的NUGET包
+- mysql: [Install-Package Hangfire.HttpJob.Agent.MssqlConsole](https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/)
+- sqlserver: [Install-Package Hangfire.HttpJob.Agent.MssqlConsole](https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MssqlConsole/)
 
 2. 在application.json里面配置
 ![image](https://images4.c-ctrip.com/target/zb0b15000000xfq8oDC87.png)
@@ -223,5 +225,5 @@ https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
 如果你不注册使用MysqlConsole这个中间件的话，
 
 那么默认的：
-jobContext.Console.WriteLine 方法 等于 _logger.LogInformation(message);
+jobContext.Console.WriteLine 方法，代码运行不会报错 默认实现等于 _logger.LogInformation(message);
  

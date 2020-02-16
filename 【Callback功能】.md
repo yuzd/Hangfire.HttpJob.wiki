@@ -22,7 +22,7 @@ Fail 里面还可以定义 Success 和 Fail
 ---|---
 Url | 请求Url
 Method | Post,Get
-Data | Post时可以填，如果输入的值包含  @parent@  在运行子job的时候会拿上一级父job的返回值进行replace
+Data | Post时可以填，如果输入的值包含  @parent@  在运行子job的时候会拿上一级父job的返回值进行replace，对于Fail 如果设置@parent@，应该传递的是报错信息
 ContentType | application/json
 Timeout | 超时(毫秒)
 BasicUserName | basicauth用户名

@@ -1,11 +1,11 @@
 
 ![image](https://images4.c-ctrip.com/target/zb0v1d000001eqpkf9A38.png)
 
-## 如上图 可以自行添加 Success 或者 Fail 作为子job
+## 如上图 可以自行添加 Success 或者 Fail 作为callback回调
 
-如果定义了Success 那么父job执行成功没有报错则运行 Success定义的job
+如果定义了Success 那么父job执行成功没有报错则运行 Success定义的回调
 
-如果定义了Fail 那么父job执行失败 则运行 Fail定义的job
+如果定义了Fail 那么父job执行失败 则运行 Fail定义的回调
 
 Success 里面还可以定义 Success 和 Fail
 
@@ -16,7 +16,7 @@ Fail 里面还可以定义 Success 和 Fail
 
 
 
-## 子Job的Json参数
+## 回调的Json参数
 
 字段 | 说明
 ---|---
@@ -29,10 +29,11 @@ BasicUserName | basicauth用户名
 BasicPassword | basicauth密码
 AgentClass | 基于jobAgent开发的httpjob需要填
 Headers | key：value 的jsonstring "{\"key\":,\"value\"}"
+CallbackEL| el表达式来判断返回体是否成功还是失败，请查看wiki专门针对这个功能的介绍
 
-## 子job执行的逻辑
+## 回调执行的逻辑
 
-注意：子job不是作为新的的HangfireHttpJob执行的，是依附在最顶级的父Job的！
+注意：回调不是作为新的的HangfireHttpJob执行的，是依附在最顶级的父Job的！
 
 举例：
 
@@ -55,7 +56,7 @@ Fail B 执行失败 则进入 Fail  BB 。Fail  BB  执行失败，那么 JobA �
 Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认为成功，否则 Job A 认为失败！
 
 
-### 总结：如果有子job 则会按照子job一路走下去，看最后一个子job是否成功。如果成功 则认为整个链路执行成功，否则认为失败！
+### 总结：如果有回调 则会按照回调一路走下去，看最后一个回调是否成功。如果成功 则认为整个链路执行成功，否则认为失败！
 
 
 ## 占位符(placeholder)功能
@@ -97,3 +98,29 @@ Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认�
 - #{DateTime.Today.AddDays(-1)} 代表运行时的明天
 
 ![image](https://images4.c-ctrip.com/target/zb0b1d000001eigqkAD83.png)
+
+## CallbackEL如何来动态判断返回体是成功还是失败呢？
+
+
+是采用[Spring.EL](https://github.com/yuzd/Spring.EL)表达式实现的。
+CallbackEL表达式的返回类型是布尔类型
+
+返回体在表达式里面是有下面2个变量：
+
+- #resultBody 是返回体的 string
+- #result 是返回体的 json体(根据上面转的，如果上面是非json格式的那就不能使用这个变量了)
+
+
+
+比如说我调用的httpjob 返回体是
+
+{"Success":false,"Info":"test"}
+
+那么我可以这么写
+
+"CallbackEL": "#result.Success"
+
+也可以这么写，Info是string 可以用csharp里面的string所有的方法
+
+"CallbackEL": "#result.Info.Equals('ok')"
+

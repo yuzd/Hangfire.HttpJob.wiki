@@ -22,7 +22,7 @@ Fail 里面还可以定义 Success 和 Fail
 ---|---
 Url | 请求Url
 Method | Post,Get
-Data | Post时可以填，如果输入的值包含  @parent@  在运行子job的时候会拿上一级父job的返回值进行replace，对于Fail 如果设置@parent@，应该传递的是报错信息
+Data | Post时可以填，支持占位符(具体请看下面的介绍)
 ContentType | application/json
 Timeout | 超时(毫秒)
 BasicUserName | basicauth用户名
@@ -56,3 +56,44 @@ Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认�
 
 
 ### 总结：如果有子job 则会按照子job一路走下去，看最后一个子job是否成功。如果成功 则认为整个链路执行成功，否则认为失败！
+
+
+## 占位符(placeholder)功能
+
+首先要介绍下 dashbord里面的 全局配置 功能 如下图：
+
+- 全局配置 ：存储在当前目录下的 hangfire_global.json 文件（可以在StartUp代码修改HangfireHttpJobOptions.GlobalSettingJsonFilePath值指定其他地方）
+
+![image](https://images4.c-ctrip.com/target/zb0k1d000001ek9bi7D74.png)
+
+
+
+![image](https://images4.c-ctrip.com/target/zb0c1d000001eipyk3A0E.png)
+
+
+
+
+占位符功能采用[Spring.EL](https://github.com/yuzd/Spring.EL)表达式实现的。
+
+字符串中placeholder替换逻辑
+- 第一步：把字符串中的 ${xxx} 的xxx全部**替换**成 全局配置里面的值
+- 第二步：把字符串中的 #{yyy} 的yyy全部按照SpringEL表达式逻辑**运行后的值**进行替换
+
+### 例如：使用父job的返回值传给 callback
+
+![image](https://images4.c-ctrip.com/target/zb081d000001eg9s5D388.png)
+
+如果运行失败传给callback是报错信息
+
+### 例如：使用时间替换
+
+可以直接在 #{} 方法里面用DateTime这个变量 这个变量和c#一样的功能
+
+比如 
+
+- #{DateTime.Now} 代表运行时的当前时间+时分秒
+- #{DateTime.Today} 代表运行时的当天
+- #{DateTime.Today.AddDays(-1)} 代表运行时的昨天
+- #{DateTime.Today.AddDays(-1)} 代表运行时的明天
+
+![image](https://images4.c-ctrip.com/target/zb0b1d000001eigqkAD83.png)

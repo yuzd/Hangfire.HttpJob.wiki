@@ -78,7 +78,8 @@ Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认�
 
 字符串中placeholder替换逻辑
 - 第一步：把字符串中的 ${xxx} 的xxx全部**替换**成 全局配置里面的值
-- 第二步：把字符串中的 #{yyy} 的yyy全部按照SpringEL表达式逻辑**运行后的值**进行替换
+- 第二步：把字符串中的 #{yyy} 的yyy则是el表达式,会按照SpringEL表达式逻辑**运行后的值**进行替换
+
 
 ### 例如：使用父job的返回值传给 callback
 
@@ -95,7 +96,7 @@ Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认�
 - #{DateTime.Now} 代表运行时的当前时间+时分秒
 - #{DateTime.Today} 代表运行时的当天
 - #{DateTime.Today.AddDays(-1)} 代表运行时的昨天
-- #{DateTime.Today.AddDays(-1)} 代表运行时的明天
+- #{DateTime.Today.AddDays(1)} 代表运行时的明天
 
 ![image](https://images4.c-ctrip.com/target/zb0b1d000001eigqkAD83.png)
 
@@ -124,3 +125,4 @@ CallbackEL表达式的返回类型是布尔类型
 
 "CallbackEL": "#result.Info.Equals('ok')"
 
+EL表达式很强大，更多EL表达式写法请查看[Spring.EL](https://github.com/yuzd/Spring.EL)

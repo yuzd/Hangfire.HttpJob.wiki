@@ -193,7 +193,7 @@ BasicUserPwd | basicAuth认证的密码
 ![image](https://images4.c-ctrip.com/target/zb0g14000000x0tupC5A1.png)
 
 
-## 20190605追加一个用于JobAgent的记录log到hangfire 的 Dashbord Console里面 中间件
+## 用于JobAgent的记录log到hangfire 的 Dashbord Console里面 中间件
 
 支持Sqlserver的NUGET 地址：
 https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MssqlConsole/
@@ -205,9 +205,14 @@ https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
 
 这个中间件的目的是能让JobAgent 写log到hangfire的Console
 
+**支持 log记录 和 progress进度条记录**
+
+
 如下图：
+
 ![image](https://images4.c-ctrip.com/target/zb0b15000000xfq3uC3BF.png)
 
+![image](https://images4.c-ctrip.com/target/zb051f000001g7vrsC28B.png)
 
 ### 如何在JobAgent记录日志而且Hangfire后台能查到呢？
 

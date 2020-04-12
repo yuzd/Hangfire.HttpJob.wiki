@@ -234,4 +234,33 @@ https://www.nuget.org/packages/Hangfire.HttpJob.Agent.MysqlConsole/
 
 那么默认的：
 jobContext.Console.WriteLine 方法，代码运行不会报错 默认实现等于 _logger.LogInformation(message);
+
+### jobagent里面如何记录progress呢？
+
+```csharp
+        public override async Task OnStart(JobContext jobContext)
+        {
+            //第一种方式
+            // 注意这行的意思是创建一个progressbar 10代表初始值 满分是100(固定值无法设定)
+            var bar = jobContext.Console.WriteProgressBar("testbar", 10);
+
+            for (int i = 0; i < 10; i++)
+            {
+                bar.SetValue(i*10);//更新progressbar的进度 %10 %20 %30 .... %100
+                await Task.Delay(1000);
+            }
+
+            bar.SetValue(100);//让progress到100%
+            
+            //第二种方式
+            //使用扩展方法的方式
+            var list = new List<string>{"1","2","3","4","5"};
+            foreach (var item in list.WithProgress(jobContext.Console)) // WithProgress是扩展方法
+            {
+                jobContext.Console.WriteLine(item); 
+                //由于list的count=5  每循环次一次会更新progress 所以会按照这个进度： 20% 40% 60% 80% 100%
+            }
+
+        }
+```
  

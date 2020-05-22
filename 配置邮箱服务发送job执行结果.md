@@ -1,11 +1,11 @@
 # Hangfire.HttpJob 支持job运行成功or失败发送邮件通知
 
-![image](https://images4.c-ctrip.com/target/zb0r190000017s6lgFD6E.png)
+![image](https://images4.c-ctrip.com/target/zb011g000001hpf0sF257.png)
 
 字段名称 | 备注
 ---|---
-SendSucMail | 这个httpjob请求**无异常**的时候是否发送通知邮件 默认false
-SendFaiMail | 这个httpjob请求**异常**的时候是否发送通知邮件 默认true
+SendSuccess | 这个httpjob请求**无异常**的时候是否发送通知 默认false
+SendFail | 这个httpjob请求**异常**的时候是否发送通知 默认true
 Mail | 设置通知邮件地址 如果有多个用半角逗号隔开
 
 # 邮件服务是依赖MailKit.Net.Smtp组件，你需要在你的工程里面配置邮件服务的参数

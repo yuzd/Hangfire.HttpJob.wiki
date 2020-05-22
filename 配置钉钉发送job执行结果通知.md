@@ -1,3 +1,5 @@
+# 感谢  windNight 给的PR 增加了 钉钉通知功能
+
 # 默认该功能是关闭的，需要在工程的配置文件启用钉钉通知功能
 ![image](https://images4.c-ctrip.com/target/zb0f1g000001hcimdCC4D.png)
 

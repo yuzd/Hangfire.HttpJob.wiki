@@ -107,7 +107,7 @@ Fail B 执行成功 进入 Success C,   Success C,执行成功 认为 JobA 认�
 是采用[Spring.EL](https://github.com/yuzd/Spring.EL)表达式实现的。
 CallbackEL表达式的返回类型是布尔类型
 
-返回体在表达式里面是有下面2个变量：
+返回体在表达式里面是有下面3个变量：
 
 - #StatusCode 是请求的Response的StatusCode int类型
 - #resultBody 是返回体的 string

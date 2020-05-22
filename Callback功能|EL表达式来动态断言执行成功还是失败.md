@@ -109,9 +109,13 @@ CallbackEL表达式的返回类型是布尔类型
 
 返回体在表达式里面是有下面2个变量：
 
+- #StatusCode 是请求的Response的StatusCode int类型
 - #resultBody 是返回体的 string
 - #result 是返回体的 json体(根据上面转的，如果上面是非json格式的那就不能使用这个变量了)
 
+
+如果说我调用的请求的返回不是200的我统统认为是错的 那么我断言的表达式可以这么写
+"CallbackEL": "#StatusCode.Equals(200)"
 
 
 比如说我调用的httpjob 返回体是

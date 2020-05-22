@@ -130,4 +130,7 @@ CallbackEL表达式的返回类型是布尔类型
 
 "CallbackEL": "#result.Info.Equals('ok')"
 
+还可以组合起来
+"CallbackEL": "#StatusCode.Equals(200) and #result.Info.Equals('ok')"
+
 EL表达式很强大，更多EL表达式写法请查看[Spring.EL](https://github.com/yuzd/Spring.EL)

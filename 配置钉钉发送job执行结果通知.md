@@ -20,4 +20,4 @@ DingTalk.AtPhones | 设置钉钉机器人发送消息的时候要不要@人，�
 DingTalk.IsAtAll | 设置钉钉机器人发送消息的时候要不要@所有的人，默认false
 
 
-![image](https://images4.c-ctrip.com/target/zb0u1g000001hch37C863.png)
+![image](https://images4.c-ctrip.com/target/zb061g000001he8imA2CE.png)

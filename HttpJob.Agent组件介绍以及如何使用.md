@@ -146,7 +146,7 @@ BasicUserPwd | basicAuth认证的密码
 如下图 手动触发试一试 示：
 ![image](https://images4.c-ctrip.com/target/zb0u1a0000018atyb57A0.png)
 
-4. 如果你想运行时使用不同的参数可以使用
+4. 如果你想单独手动去执行一次又想要运行时使用不同的参数可以使用
 ![image](https://images4.c-ctrip.com/target/zb0e1a0000018dm053173.png)
 
 可以看到AgentJob的控制台看到 调用执行成功 参数也传的没问题

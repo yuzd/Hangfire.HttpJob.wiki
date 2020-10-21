@@ -1,4 +1,5 @@
 Welcome to the Hangfire.HttpJob wiki!
+招募英语翻译联系qq1877682825
 
 # Hangfire.HttpJob究竟是干嘛的
 * 说白了它就是一个调度器（调度服务），这个调度器启动后你可以在管理面板上添加作业(让你通过web请求的方式去调度你的作业)

@@ -18,4 +18,7 @@ Welcome to the Hangfire.HttpJob wiki!
 ## Hangfire.HttpJob.Client又是干嘛的
 是添加job的。你开发了job 需要添加到调度服务上。除了你手动在调度的后台添加，还可以用代码来添加。
 
+## 推荐部署到windows服务或者linux服务或者docker容器运行
+## 不推荐iis部署(iis有pool回收问题)
+
 具体使用请查看wiki教程

@@ -17,7 +17,7 @@ Welcome to the Hangfire.HttpJob wiki!
 
 还有视频教程：
 
-https://www.bilibili.com/video/av671358084/
+https://mp.weixin.qq.com/s/HIaIeEmM1zev7p0kyWASOQ
 
 ## Hangfire.HttpJob.Client又是干嘛的
 是添加job的。你开发了job 需要添加到调度服务上。除了你手动在调度的后台添加，还可以用代码来添加。
